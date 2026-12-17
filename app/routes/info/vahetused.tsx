@@ -9,7 +9,6 @@ import { InfoBanner, WarningBanner } from "~/components/banners";
 import { genMetaData } from "~/utils/metagen";
 import MetaConstants from "~/utils/meta-constants";
 
-import { YEAR } from "~/hcdb";
 import { getShiftDateSpan, ShiftDateInfo } from "~/utils/shift-dates";
 import { getFreeSlots } from "~/utils/slots";
 
@@ -101,18 +100,23 @@ type ActiveDay = {
 };
 
 interface CalendarMonthProps {
+  year: number;
   monthIndex: number;
   activeDays: ActiveDay[];
 }
 
-const CalendarMonth = ({ monthIndex, activeDays }: CalendarMonthProps) => {
-  const monthDate = new Date(YEAR, monthIndex, 1);
+const CalendarMonth = ({
+  year,
+  monthIndex,
+  activeDays
+}: CalendarMonthProps) => {
+  const monthDate = new Date(year, monthIndex, 1);
   const monthName = monthDate.toLocaleDateString("et", {
     month: "long"
   });
 
   // Get the number of days in a month.
-  const daysInMonth = new Date(YEAR, monthIndex + 1, 0).getDate();
+  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate();
 
   // Get the weekday index of the first day in the month.
   const firstDayOfMonth = monthDate.getDay();
@@ -231,11 +235,16 @@ const CalendarsComponent = ({ shifts }: CalendarComponentProps) => {
     });
   }
 
+  // Use the year of the shifts themselves, so the calendar layout always
+  // matches the dates in the database.
+  const year = shifts[0].startDate.getFullYear();
+
   const calendarMonths = Object.keys(activeMonths)
     .sort()
     .map((el) => (
       <CalendarMonth
         key={el}
+        year={year}
         monthIndex={parseInt(el, 10)}
         activeDays={activeMonths[el]}
       />
