@@ -12,12 +12,12 @@
 
 import type { ReactElement } from "react";
 
-export const YEAR: number = 2026;
+export const YEAR: number = 2027;
 export const UNLOCK_TIME = new Date(
-  Date.parse("01 Jan 2026 12:00:00 UTC")
+  Date.parse("01 Jan 2027 12:00:00 UTC")
 ).getTime();
 export const CLOSE_TIME = new Date(
-  Date.parse("14 Aug 2026 00:00:00 UTC")
+  Date.parse("13 Aug 2027 00:00:00 UTC")
 ).getTime();
 
 export const REG_MAX_COUNT = 4;

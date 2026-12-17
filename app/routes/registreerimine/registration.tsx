@@ -600,7 +600,8 @@ export const RegistrationSection = ({
         <h3 className="c-section-heading">Registreerimine</h3>
         {currentTime < UNLOCK_TIME ? (
           <InfoBanner>
-            Registreerimine algab 01. jaanuaril 2026 kell 14.00.
+            Registreerimine algab 01. jaanuaril{" "}
+            {new Date(UNLOCK_TIME).getUTCFullYear()} kell 14.00.
           </InfoBanner>
         ) : null}
         {currentTime >= CLOSE_TIME ? (
