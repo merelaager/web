@@ -14,26 +14,26 @@
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@react-router/node": "^8.4.0",
-    "@react-router/serve": "^8.4.0",
-    "ajv": "^8.20.0",
+    "@react-router/node": "^8.5.5",
+    "@react-router/serve": "^8.5.5",
+    "ajv": "^8.21.0",
     "ajv-formats": "^3.0.1",
-    "dotenv": "^18.0.8",
+    "dotenv": "^18.0.10",
     "http-status-codes": "^2.3.0",
-    "isbot": "^5.2.2",
+    "isbot": "^5.2.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router": "^8.4.0"
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
-    "@react-router/dev": "^8.4.0",
-    "@types/node": "^26.6.5",
-    "@types/react": "^19.3.0",
+    "@react-router/dev": "^8.5.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "prisma": "^7.10.1",
-    "sass": "^1.105.2",
-    "typescript": "^7.0.2",
-    "vite": "^8.3.4"
+    "sass": "^1.109.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
   "packageManager": "yarn@4.18.1"
 }
