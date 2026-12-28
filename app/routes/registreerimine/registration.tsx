@@ -443,12 +443,12 @@ const RegistrationForm = ({
   const maxChildCount = REG_MAX_COUNT;
   const upfrontRegistrationFee = 100;
   const shiftFullPrice = 360;
-  const seniorityDiscount = 20;
+  const seniorityDiscount = 10;
 
   const specialPrices = [
     {
       shiftNr: 1,
-      fullPrice: 250,
+      fullPrice: 290,
       discount: 10,
     },
   ];

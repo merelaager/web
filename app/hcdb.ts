@@ -31,10 +31,10 @@ export interface QuickLink {
 }
 
 export const landingQuickLinks: QuickLink[] = [
-  // {
-  //   href: "/registreerimine/",
-  //   content: "Registreerimine"
-  // },
+  {
+    href: "/registreerimine/",
+    content: "Registreerimine"
+  },
   // {
   //   href: "/info/laagrist/#asukoht",
   //   content: "Asukoht ja kogunemine"
@@ -98,9 +98,9 @@ export interface TeamMember {
 // Current camp-masters.
 export const mainMembers: TeamMember[] = [
   {
-    name: "Sanna",
+    name: "Tiia",
     description:
-      "Sanna on juba 13 aastat suviti merelaagrist osa võtnud: alguses lapsena ning viimased 5 aastat kasvatajana. Lisaks laagrile näeb Sannat suvel tihti veemotospordi võistlustel kihutamas. Sanna on energiline ja positiivne ning leiab alati lastega ühise keele.",
+      "Tiia on ka saanud tuule tiibadesse Laoküla merelaagrist. Algul oli ta siin kasvandik, siis kasvataja ja nüüd juhatab juba mitmendat aastat oma vahetust. Kuna igasugune organiseerimine tuleb tal väga hästi välja, siis tema erialaks on vaba aja ja puhketegevuse korraldus (rekreatsioonikorraldus). Lisaks lööb ta aktiivselt kaasa veemoto suurvõistluste korraldamisel.",
     achievements: []
   },
   {
@@ -150,9 +150,9 @@ export const retiredMembers: TeamMember[] = [
     ]
   },
   {
-    name: "Tiia",
+    name: "Sanna",
     description:
-      "Tiia on ka saanud tuule tiibadesse Laoküla merelaagrist. Algul oli ta siin kasvandik, siis kasvataja ja nüüd juhatab juba mitmendat aastat oma vahetust. Kuna igasugune organiseerimine tuleb tal väga hästi välja, siis tema erialaks on vaba aja ja puhketegevuse korraldus (rekreatsioonikorraldus). Lisaks lööb ta aktiivselt kaasa veemoto suurvõistluste korraldamisel.",
+      "Sanna on juba 13 aastat suviti merelaagrist osa võtnud: alguses lapsena ning viimased 5 aastat kasvatajana. Lisaks laagrile näeb Sannat suvel tihti veemotospordi võistlustel kihutamas. Sanna on energiline ja positiivne ning leiab alati lastega ühise keele.",
     achievements: []
   },
   {
