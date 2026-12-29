@@ -355,18 +355,19 @@ const RegistrationSubmitButton = ({
 }: RegistrationSubmitButtonProps) => {
   const isNavigating = useNavigation().state !== "idle";
   const isClosed = currentTime >= CLOSE_TIME;
-  const [isDisabled, setIsDisabled] = useState<boolean>(
-    currentTime < UNLOCK_TIME || isClosed
-  );
+  const [isUnlocked, setIsUnlocked] = useState(currentTime >= UNLOCK_TIME);
 
-  if (isDisabled && !isClosed) {
-    const eta = UNLOCK_TIME - currentTime;
-    console.log(`Unlock ETA: ${eta} ms`);
-    const timer = setTimeout(() => {
-      setIsDisabled(false);
-      clearInterval(timer);
-    }, eta);
-  }
+  useEffect(() => {
+    if (isUnlocked) return;
+
+    // Follow the server's clock.
+    const clockOffset = currentTime - Date.now();
+    const timer = setInterval(() => {
+      if (Date.now() + clockOffset >= UNLOCK_TIME) setIsUnlocked(true);
+    }, 250);
+
+    return () => clearInterval(timer);
+  }, [currentTime, isUnlocked]);
 
   return (
     <button
@@ -375,7 +376,7 @@ const RegistrationSubmitButton = ({
       value="submit"
       className="c-btn"
       id="submitBtn"
-      disabled={isDisabled || isNavigating}
+      disabled={!isUnlocked || isClosed || isNavigating}
     >
       Registreerin
     </button>
