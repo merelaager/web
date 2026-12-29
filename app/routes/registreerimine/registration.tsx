@@ -1,4 +1,4 @@
-import { Form, useLoaderData } from "react-router";
+import { Form, useLoaderData, useNavigation } from "react-router";
 import React, {
   ForwardedRef,
   forwardRef,
@@ -353,6 +353,7 @@ type RegistrationSubmitButtonProps = {
 const RegistrationSubmitButton = ({
   currentTime,
 }: RegistrationSubmitButtonProps) => {
+  const isNavigating = useNavigation().state !== "idle";
   const isClosed = currentTime >= CLOSE_TIME;
   const [isDisabled, setIsDisabled] = useState<boolean>(
     currentTime < UNLOCK_TIME || isClosed
@@ -374,7 +375,7 @@ const RegistrationSubmitButton = ({
       value="submit"
       className="c-btn"
       id="submitBtn"
-      disabled={isDisabled}
+      disabled={isDisabled || isNavigating}
     >
       Registreerin
     </button>
