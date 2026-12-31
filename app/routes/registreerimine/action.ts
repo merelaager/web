@@ -188,7 +188,6 @@ export const formAction = async (form: FormData, testAccess: boolean) => {
 
   const names = form.getAll("name");
   const idCodes = form.getAll("idCode");
-  const sexes = form.getAll("sex");
   const dobs = form.getAll("dob");
 
   const shifts = form.getAll("shiftNr");
@@ -347,8 +346,8 @@ export const formAction = async (form: FormData, testAccess: boolean) => {
           childRegistrationData.dob = dob;
         }
       }
-      const sex = String(sexes[i]).trim();
-      if (!sexes[i]) {
+      const sex = form.get(`sex-${i}`);
+      if (!sex) {
         fieldErrors.sex = "Sugu on puudu";
       } else if (sex !== "M" && sex !== "F") {
         fieldErrors.sex = "Valige sugu nimekirjast";

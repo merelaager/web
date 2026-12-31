@@ -90,7 +90,7 @@ export const SexInput = ({
       <label htmlFor={`sex-m-${entryId}`}>Poiss</label>
       <input
         type="radio"
-        name="sex"
+        name={`sex-${entryId}`}
         id={`sex-m-${entryId}`}
         value="M"
         className={error ? "is-invalid" : undefined}
@@ -99,7 +99,7 @@ export const SexInput = ({
       <label htmlFor={`sex-f-${entryId}`}>Tüdruk</label>
       <input
         type="radio"
-        name="sex"
+        name={`sex-${entryId}`}
         id={`sex-f-${entryId}`}
         value="F"
         required={isRequired}
