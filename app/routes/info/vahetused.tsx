@@ -16,7 +16,7 @@ interface ShiftInfo extends ShiftDateInfo {
   shiftNr: number;
   bossName: string;
   bossUsername: string;
-  bossPhone: string;
+  bossPhone: string | null;
 }
 
 export const meta: MetaFunction = () => {
@@ -51,7 +51,7 @@ const InfoCard = ({ shiftInfo, remainingSlots }: InfoCardProps) => {
           <p>
             <Email username={shiftInfo.bossUsername} />
           </p>
-          <p>{shiftInfo.bossPhone}</p>
+          {shiftInfo.bossPhone && <p>{shiftInfo.bossPhone}</p>}
         </div>
         <div className="details-slots">
           <p>

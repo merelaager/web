@@ -75,7 +75,7 @@ const RefsSection = () => {
 interface FreeSpaceCardProps {
   shiftNr: number;
   username: string;
-  phone: string;
+  phone: string | null;
   freeBoySlots: number;
   freeGirlSlots: number;
 }
@@ -98,7 +98,7 @@ const FreeSpaceCard = ({
         <p>
           <Email username={username} />
         </p>
-        <p>{phone}</p>
+        {phone && <p>{phone}</p>}
       </div>
     </div>
   );

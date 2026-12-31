@@ -9,6 +9,7 @@ const shiftSelect = {
   bossName: true,
   bossEmail: true,
   bossPhone: true,
+  bossPhonePublic: true,
   boySlots: true,
   girlSlots: true,
   boySlotsReserve: true,
@@ -18,7 +19,11 @@ const shiftSelect = {
   length: true
 } satisfies ShiftInfoSelect;
 
-type Shift = ShiftInfoGetPayload<{ select: typeof shiftSelect }>;
+type ShiftRow = ShiftInfoGetPayload<{ select: typeof shiftSelect }>;
+// The phone number is null when it must not be shown publicly.
+type Shift = Omit<ShiftRow, "bossPhone" | "bossPhonePublic"> & {
+  bossPhone: string | null;
+};
 type RemainingSlots = { [shiftNr: number]: { M: number; F: number } };
 
 interface FreeSlots {
@@ -30,7 +35,13 @@ interface FreeSlots {
 
 export const getFreeSlots = async (): Promise<FreeSlots> => {
   try {
-    const shifts = await prisma.shiftInfo.findMany({ select: shiftSelect });
+    const shiftRows = await prisma.shiftInfo.findMany({ select: shiftSelect });
+    const shifts: Shift[] = shiftRows.map(
+      ({ bossPhone, bossPhonePublic, ...shift }) => ({
+        ...shift,
+        bossPhone: bossPhonePublic ? bossPhone : null
+      })
+    );
 
     const remainingSlots: RemainingSlots = {};
     shifts.forEach((shift) => {
