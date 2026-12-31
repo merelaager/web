@@ -110,9 +110,9 @@ export const mainMembers: TeamMember[] = [
     achievements: []
   },
   {
-    name: "Maria",
+    name: "Taaniel",
     description:
-      "Maria soov tegeleda lastega sai alguse merelaagrist ja sellest on välja kujunenud ka tema kutsumus. Kui ta just parajasti eripedagoogi haridust ei omanda, siis tegeleb ta lastega nii huviringi juhendajana koolis, eraõpetajana kodus kui ka laagrikasvatajana suvel. Lisaks huvitavad teda veel meri, kunst ja muusika.",
+      "Kuigi Taaniel oli laagrite suhtes umbusklik, oli ta pärast mõningat veenmist siiski nõus lapsena merelaagrisse tulema. Laagrist sai kohe tema lemmikkoht ja kasvatajaks saades oli ta aastaid kahes vahetuses järjest, enne kui ta aru sai, et vahel peab puhkama ka. Lisaks purjetamisele meeldib Taanielile oma teadmisi jagada, mida ta teeb nii laagris kui ka ülikoolis õpetades.",
     achievements: []
   },
   {
@@ -150,15 +150,21 @@ export const retiredMembers: TeamMember[] = [
     ]
   },
   {
+    name: "Kai",
+    description:
+      "Sarnaselt Kati ja Ahtoga on ka tema merepisik pärit Noorte Meremeeste Klubi ajast, kust ta muuhulgas töötas laevakokana õppelaeval Juku. Ta on õppinud ettevõtlust ja ärijuhtimist ning tal on pikaajaline töökogemus turismivaldkonnas nii merel kui maal. Aastast 2016 on ta tagasi lapsepõlve nostalgiaradadel merelaagris. Talle meeldib meri ja tal on hea meel, kui saab noorte merearmastusele kaasa aidata.",
+    achievements: []
+  },
+  {
     name: "Sanna",
     description:
       "Sanna on juba 13 aastat suviti merelaagrist osa võtnud: alguses lapsena ning viimased 5 aastat kasvatajana. Lisaks laagrile näeb Sannat suvel tihti veemotospordi võistlustel kihutamas. Sanna on energiline ja positiivne ning leiab alati lastega ühise keele.",
     achievements: []
   },
   {
-    name: "Kai",
+    name: "Maria",
     description:
-      "Sarnaselt Kati ja Ahtoga on ka tema merepisik pärit Noorte Meremeeste Klubi ajast, kust ta muuhulgas töötas laevakokana õppelaeval Juku. Ta on õppinud ettevõtlust ja ärijuhtimist ning tal on pikaajaline töökogemus turismivaldkonnas nii merel kui maal. Aastast 2016 on ta tagasi lapsepõlve nostalgiaradadel merelaagris. Talle meeldib meri ja tal on hea meel, kui saab noorte merearmastusele kaasa aidata.",
+      "Maria soov tegeleda lastega sai alguse merelaagrist ja sellest on välja kujunenud ka tema kutsumus. Kui ta just parajasti eripedagoogi haridust ei omanda, siis tegeleb ta lastega nii huviringi juhendajana koolis, eraõpetajana kodus kui ka laagrikasvatajana suvel. Lisaks huvitavad teda veel meri, kunst ja muusika.",
     achievements: []
   }
 ];
