@@ -348,14 +348,18 @@ const AddChildButton = ({
 
 type RegistrationSubmitButtonProps = {
   currentTime: number;
+  testAccess: boolean;
 };
 
 const RegistrationSubmitButton = ({
   currentTime,
+  testAccess,
 }: RegistrationSubmitButtonProps) => {
   const isNavigating = useNavigation().state !== "idle";
   const isClosed = currentTime >= CLOSE_TIME;
-  const [isUnlocked, setIsUnlocked] = useState(currentTime >= UNLOCK_TIME);
+  const [isUnlocked, setIsUnlocked] = useState(
+    currentTime >= UNLOCK_TIME || testAccess
+  );
 
   useEffect(() => {
     if (isUnlocked) return;
@@ -438,7 +442,7 @@ const RegistrationForm = ({
 }: {
   errors: FormErrorInfo | undefined;
 }) => {
-  const { shifts, currentTime } = useLoaderData<typeof loader>();
+  const { shifts, currentTime, testAccess } = useLoaderData<typeof loader>();
 
   const shiftDateSpans = getShiftDateSpans(shifts);
 
@@ -569,7 +573,10 @@ const RegistrationForm = ({
         readOnly
         required
       />
-      <RegistrationSubmitButton currentTime={currentTime} />
+      <RegistrationSubmitButton
+        currentTime={currentTime}
+        testAccess={testAccess}
+      />
       <p className="u-inline-block u-ml-15">
         Broneerimistasu: <span id="pre-total">{registrationFee}</span>€ |
         Kogusumma: <span id="payment-total">{fullPrice}</span>€

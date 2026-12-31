@@ -151,7 +151,7 @@ const validateChildMandatory = (fields: MandatoryFields) => {
   return fieldErrors;
 };
 
-export const formAction = async (form: FormData) => {
+export const formAction = async (form: FormData, testAccess: boolean) => {
   const errors: FormErrorInfo = {};
 
   if (Date.now() >= CLOSE_TIME) {
@@ -378,7 +378,7 @@ export const formAction = async (form: FormData) => {
   const unlockTime = UNLOCK_TIME;
   const now = Date.now();
 
-  if (now < unlockTime) {
+  if (now < unlockTime && !testAccess) {
     const deltaMS = unlockTime.valueOf() - now.valueOf();
     errors.error = `Registreerimine ei ole veel avatud. Jäänud on ${
       deltaMS / 1000

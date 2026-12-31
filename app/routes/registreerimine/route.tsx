@@ -1,6 +1,7 @@
 import {
   ActionFunctionArgs,
   Link,
+  LoaderFunctionArgs,
   MetaDescriptor,
   MetaFunction,
   redirect,
@@ -16,6 +17,7 @@ import Email from "~/components/email";
 import { RegistrationSection } from "~/routes/registreerimine/registration";
 import { formAction } from "~/routes/registreerimine/action";
 import { getFreeSlots } from "~/utils/slots";
+import { hasTestAccess } from "~/utils/test-access.server";
 import { WarningBanner } from "~/components/banners";
 import { StatusCodes } from "http-status-codes";
 
@@ -26,14 +28,15 @@ export const meta: MetaFunction = () => {
   ) as MetaDescriptor[];
 };
 
-export const loader = async () => {
+export const loader = async ({ request }: LoaderFunctionArgs) => {
   const { available, shifts, remainingSlots } = await getFreeSlots();
 
   return {
     available,
     shifts,
     remainingSlots,
-    currentTime: Date.now()
+    currentTime: Date.now(),
+    testAccess: hasTestAccess(request)
   };
 };
 
@@ -129,7 +132,10 @@ const FreeSpaceSection = () => {
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
-  const res = await formAction(await request.formData());
+  const res = await formAction(
+    await request.formData(),
+    hasTestAccess(request)
+  );
   if (res.init?.status === StatusCodes.OK)
     return redirect(`/broneering/${res.data.registrationId}`);
   return res;
